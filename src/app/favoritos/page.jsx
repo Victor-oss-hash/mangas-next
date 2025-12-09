@@ -1,0 +1,29 @@
+import database from "@/database/DATABASE";
+import styles from "../page.module.css";
+import Button from "@/components/button/button";
+
+export default async function Favoritos() {
+  const sql = "SELECT * FROM favorito";
+  const responseDB = await database.query(sql);
+
+  return (
+    <div className={styles.page}>
+      <Button label="Home" link="/" />
+
+      <h1>Favoritos</h1>
+
+      {responseDB.rows.map((item) => (
+        <div className={styles.card}>
+          <div className={styles.cardConteiner}>
+            <img src={item.capa} className={styles.capaimg} />
+            <div className={styles.cardtexto}>
+              <h3 className={styles.cardnome}>{item.name}</h3>
+              <h4 className={styles.cardgenero}>{item.genero}</h4>
+              <p className={styles.sinopse}>{item.sinopse}</p>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
