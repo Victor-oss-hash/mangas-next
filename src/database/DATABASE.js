@@ -1,6 +1,4 @@
 import { Pool } from "pg";
-// const env = require("dotenv");
-// env.config();
 
 const URL = process.env.URL
 

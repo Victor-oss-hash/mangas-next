@@ -10,7 +10,7 @@ export default async function Home() {
     <div className={styles.page}>
       <Button label="Favoritos" link="/favoritos" />
 
-      <h1 className={styles.title}>Lista de Mangás</h1>
+      <h1>Lista de Mangás</h1>
 
       {responseDB.rows.map((item) => (
         <div className={styles.card}>
